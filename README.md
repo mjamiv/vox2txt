@@ -185,7 +185,7 @@ flowchart TB
 
 ### Agent Builder
 1. Visit [https://mjamiv.github.io/vox2txt/](https://mjamiv.github.io/vox2txt/)
-2. Enter your OpenAI API key (stored locally)
+2. Enter your OpenAI API key (kept in memory for this tab only)
 3. Upload audio, video, PDF, image, or paste text
 4. Click **Analyze Meeting**
 5. Review KPI dashboard, summary, and auto-generated agenda

@@ -556,12 +556,10 @@ async function init() {
 }
 
 function loadSavedApiKey() {
-    const savedKey = localStorage.getItem('northstar_api_key');
-    if (savedKey) {
-        state.apiKey = savedKey;
-        elements.apiKeyInput.value = savedKey;
-        collapseApiKeySection();
-    }
+    // API keys are intentionally kept in memory only. Remove values saved by
+    // older releases so a shared or compromised browser profile cannot recover them.
+    localStorage.removeItem('northstar_api_key');
+    localStorage.removeItem('openai_api_key');
 }
 
 function collapseApiKeySection() {
@@ -1079,9 +1077,7 @@ function toggleApiKeyVisibility() {
 
 function saveApiKey() {
     if (state.apiKey) {
-        localStorage.setItem('northstar_api_key', state.apiKey);
-        showTemporaryMessage(elements.saveKeyBtn, 'Saved!', 'Save');
-        // Collapse after a short delay to show the "Saved!" message
+        showTemporaryMessage(elements.saveKeyBtn, 'Active for this tab', 'Use for this tab');
         setTimeout(() => {
             collapseApiKeySection();
         }, 1000);
@@ -5546,9 +5542,8 @@ function saveSettingsApiKey() {
             if (elements.apiKeyInput) {
                 elements.apiKeyInput.value = newKey;
             }
-            localStorage.setItem('openai_api_key', newKey);
             updateAnalyzeButton();
-            console.log('[Settings] API key saved');
+            console.log('[Settings] API key active for this tab');
         }
     }
 }
@@ -5732,7 +5727,7 @@ function getWordCount(text) {
 
 function escapeYamlValue(value) {
     if (value === null || value === undefined) return '';
-    return String(value).replace(/"/g, '\\"');
+    return String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r/g, '\\r').replace(/\n/g, '\\n');
 }
 
 function buildExportPayload(agentName, now, readableDate) {
